@@ -320,7 +320,7 @@ function Tab:handleData(data)
 	env.browserTab = self.browserTab
 --print('env', env)
 --print('env.browser', env.browser)
-	
+
 	-- without this, subequent require()'s will have the original _G
 	-- this has to be run on the tab's thread
 	setfenv(0, env)
@@ -375,7 +375,7 @@ function Tab:handleData(data)
 			return origfunc(replacearg(argno, cacheName, ...))
 		end
 	end
-	
+
 	-- also load ffi - with its modified cdef
 	env.package.loaded.ffi = ffi
 
@@ -413,7 +413,7 @@ function Tab:handleData(data)
 		stdio.fopen = addCacheShim(stdio.fopen)
 
 		-- NOTICE, like using stdio=require 'ffi.req' 'c.stdio' stdio.fopen rather than ffi.C.fopen
-		-- same here, I'm going to require using require'imgui' over require 'ffi.req' 'cimgui' for ImFontAtlas_AddFontFromFileTTF 
+		-- same here, I'm going to require using require'imgui' over require 'ffi.req' 'cimgui' for ImFontAtlas_AddFontFromFileTTF
 		local imgui = env.require 'imgui'
 		imgui.ImFontAtlas_AddFontFromFileTTF = addCacheShim(imgui.ImFontAtlas_AddFontFromFileTTF, 2)
 
@@ -525,7 +525,7 @@ function Tab:setPage(gen, ...)
 	and self.page.initGL
 	then
 		self:safecallPage('initGL', self.env.require'gl', 'gl')
-	
+
 		--[[
 		gl.glPushAttrib(gl.GL_TRANSFORM_BIT)
 		gl.glMatrixMode(gl.GL_PROJECTION)
@@ -608,7 +608,7 @@ function Tab:update(...)
 		gl.glLoadMatrixf(self.mvMat)
 	--]]
 	end
-	
+
 	self:safecallPage('update', ...)
 
 	if self.page and self.page.initGL then

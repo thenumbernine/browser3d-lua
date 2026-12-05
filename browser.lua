@@ -81,7 +81,7 @@ function Browser:updateGUI(...)
 		end
 		ig.igEndMainMenuBar()
 	end
-	
+
 	-- show tabs
 	--[[
 	ig.igSetNextWindowPos(ig.ImVec2(0, 18), 0, ig.ImVec2())
@@ -90,19 +90,19 @@ function Browser:updateGUI(...)
 	ig.igSetNextWindowSize(size, 0)
 
 	ig.igPushStyleVar_Float(ig.ImGuiStyleVar_WindowRounding, 0)
-	ig.igBegin('tab window', nil, bit.bor(
-		ig.ImGuiWindowFlags_NoMove,
-		ig.ImGuiWindowFlags_NoResize,
-		ig.ImGuiWindowFlags_NoCollapse,
-		ig.ImGuiWindowFlags_NoDecoration
-	))
+	ig.igBegin('tab window', nil,
+		ig.ImGuiWindowFlags_NoMove
+		| ig.ImGuiWindowFlags_NoResize
+		| ig.ImGuiWindowFlags_NoCollapse
+		| ig.ImGuiWindowFlags_NoDecoration
+	)
 
 	if ig.igBeginTabBar('tabs', 0) then
-		ig.igTabItemButton('+', bit.bor(
-			ig.ImGuiTabItemFlags_Trailing,
-			ig.ImGuiTabItemFlags_NoTooltip
-		))
-		
+		ig.igTabItemButton('+',
+			ig.ImGuiTabItemFlags_Trailing
+			| ig.ImGuiTabItemFlags_NoTooltip
+		)
+
 		if ig.igBeginTabItem('tab', nil, 0) then
 			ig.igEndTabItem()
 		end
@@ -114,7 +114,7 @@ function Browser:updateGUI(...)
 	--]]
 
 	self.currentTab:resumecall('updateGUI', ...)
-	
+
 	return Browser.super.updateGUI(self, ...)
 end
 

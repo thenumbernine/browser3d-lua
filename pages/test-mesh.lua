@@ -5,7 +5,7 @@ local vec4x4f = require 'vec-ffi.vec4x4f'
 return {
 	title = 'mesh demo',
 	init = function(self)
-		-- how to handle for remote resources? browser:request? 
+		-- how to handle for remote resources? browser:request?
 		-- same with files ...
 		self.mesh = require 'mesh.objloader'():load'cube.obj'
 		self.shader = self.mesh:makeShader()
@@ -17,7 +17,7 @@ return {
 		gl.glClearColor(0,0,0,0)
 	end,
 	update = function(self)
-		gl.glClear(bit.bor(gl.GL_COLOR_BUFFER_BIT, gl.GL_DEPTH_BUFFER_BIT))
+		gl.glClear(gl.GL_COLOR_BUFFER_BIT | gl.GL_DEPTH_BUFFER_BIT)
 		gl.glGetFloatv(gl.GL_MODELVIEW_MATRIX, self.viewMatrix.ptr)
 		gl.glGetFloatv(gl.GL_PROJECTION_MATRIX, self.projectionMatrix.ptr)
 		--[[

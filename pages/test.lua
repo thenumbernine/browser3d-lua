@@ -11,7 +11,7 @@ function Page:init()
 end
 
 function Page:update()
-	gl.glClear(bit.bor(gl.GL_COLOR_BUFFER_BIT, gl.GL_DEPTH_BUFFER_BIT))
+	gl.glClear(gl.GL_COLOR_BUFFER_BIT | gl.GL_DEPTH_BUFFER_BIT)
 
 	local t = os.clock()
 	gl.glRotatef(t * 30, 0, 1, 0)
